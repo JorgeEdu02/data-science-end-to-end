@@ -37,22 +37,17 @@ def con_dia_y_semana(predicciones):
 
 def latencia_p95(predicciones):
     """La latencia p95 de cada dia, en milisegundos: una Series indexada por dia."""
-    # TODO 1: agrupa por "dia" y calcula el cuantil 0.95 de "latencia_ms"
-    # (.quantile(0.95)).
     return predicciones.groupby("dia")["latencia_ms"].quantile(0.95)
 
 
 def tasa_de_alertas(predicciones):
     """La fraccion de pagos enviados a revision en cada semana: una Series
     indexada por semana."""
-    # TODO 2: agrupa por "semana" y promedia la columna "revisar" (vale 1 o 0).
     return predicciones.groupby("semana")["revisar"].mean()
 
 
 def fraudes_confirmados(contracargos, hoy):
     """Los id_pago de los fraudes confirmados hasta hoy (incluido), como set."""
-    # TODO 3: filtra los contracargos con fecha_confirmacion menor o igual a
-    # hoy (las fechas son texto "AAAA-MM-DD", y se comparan bien como texto).
     return set(contracargos.loc[contracargos["fecha_confirmacion"] <= hoy, "id_pago"])
 
 

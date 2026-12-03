@@ -37,8 +37,6 @@ def semanas_maduras(predicciones, contracargos, hoy):
 def errores_por_semana(pagos):
     """Por semana: "fraudes", "no_detectados" (fraudes con revisar == 0) y
     "falsas_alarmas" (pagos legitimos con revisar == 1)."""
-    # TODO 1: agrega dos columnas booleanas a una copia de pagos
-    # (no_detectado y falsa_alarma) y suma por semana las tres cosas.
     pagos = pagos.copy()
     pagos["no_detectado"] = pagos["es_fraude"] & pagos["revisar"].eq(0)
     pagos["falsa_alarma"] = ~pagos["es_fraude"] & pagos["revisar"].eq(1)
@@ -48,7 +46,6 @@ def errores_por_semana(pagos):
 def costo_por_semana(errores):
     """Agrega a una copia las columnas "costo_fraude", "costo_revisiones" y
     "costo_total", en dolares."""
-    # TODO 2: cada columna es la cantidad por su costo; el total, la suma.
     costos = errores.copy()
     costos["costo_fraude"] = costos["no_detectados"] * COSTO_FRAUDE_NO_DETECTADO
     costos["costo_revisiones"] = costos["falsas_alarmas"] * COSTO_FALSA_ALARMA
@@ -59,7 +56,6 @@ def costo_por_semana(errores):
 def costo_normal(costos):
     """El costo total promedio de las semanas antes del cambio (las dos
     primeras semanas de la tabla)."""
-    # TODO 3: el promedio de costo_total de las dos primeras filas.
     return costos["costo_total"].iloc[:2].mean()
 
 

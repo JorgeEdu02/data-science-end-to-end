@@ -17,10 +17,6 @@ if not os.path.exists("predicciones.jsonl"):
 predicciones = pd.read_json("predicciones.jsonl", lines=True)
 cobros = pd.read_csv("cobros.csv")
 
-# TODO 4: une predicciones y cobros por id_prediccion (pd.merge), calcula el
-# error absoluto de cada viaje, agrega la columna "semana" con el lunes de
-# la semana del viaje (fecha_hora_inicio.dt.to_period("W").dt.start_time.dt.date),
-# y agrupa por semana: "viajes" (cuantos) y "mae" (el promedio del error).
 datos = predicciones.merge(cobros, on="id_prediccion", validate="one_to_one")
 datos["error"] = (datos["tarifa_cobrada"] - datos["tarifa_estimada"]).abs()
 datos["semana"] = pd.to_datetime(datos["fecha_hora_inicio"]).dt.to_period("W").dt.start_time.dt.date

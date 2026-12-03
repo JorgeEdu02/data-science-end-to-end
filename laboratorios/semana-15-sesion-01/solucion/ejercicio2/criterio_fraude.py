@@ -63,8 +63,6 @@ def resumen_semanal(pagos):
 def con_ajuste(resumen):
     """Agrega a una copia la columna booleana "ajustar"."""
     resumen = resumen.copy()
-    # TODO 1: ajustar es True en las semanas con recall menor que
-    # UMBRAL_AJUSTE.
     resumen["ajustar"] = resumen["recall"] < UMBRAL_AJUSTE
     return resumen
 
@@ -72,9 +70,6 @@ def con_ajuste(resumen):
 def con_retiro(resumen):
     """Agrega a una copia la columna booleana "retirar"."""
     resumen = resumen.copy()
-    # TODO 2: retirar es True cuando el costo estuvo en VECES_COSTO *
-    # COSTO_NORMAL o mas durante SEMANAS_SEGUIDAS semanas seguidas, contando
-    # la actual.
     resumen["retirar"] = resumen["costo"].rolling(SEMANAS_SEGUIDAS).min() >= VECES_COSTO * COSTO_NORMAL
     return resumen
 
@@ -91,8 +86,6 @@ def grupos_a_revisar(pagos):
         falsas_alarmas=("falsa_alarma", "mean"),
     ).round(3)
     print(f"Antes del {INICIO_CAMBIO}, falsas alarmas entre los pagos legitimos: {total:.3f} del total")
-    # TODO 3: deja solo los grupos con al menos MINIMO_GRUPO pagos y con
-    # falsas_alarmas mayor que VECES_GRUPO * total.
     return por_grupo.loc[(por_grupo["pagos"] >= MINIMO_GRUPO) & (por_grupo["falsas_alarmas"] > VECES_GRUPO * total)]
 
 

@@ -17,9 +17,6 @@ def proporciones_numericas(valores, cortes):
     """Proporcion de los valores en cada casilla. `cortes` son los limites
     interiores: con 9 cortes hay 10 casillas, la primera hasta el primer
     corte y la ultima desde el ultimo, abiertas. Los None no cuentan."""
-    # TODO 1: quita los None, cuenta con np.histogram usando como bins
-    # [-np.inf] + cortes + [np.inf], y divide por el total. Si no queda
-    # ningun valor, devuelve un arreglo de ceros del largo correcto.
     limpios = [v for v in valores if v is not None]
     conteo, _ = np.histogram(limpios, bins=[-np.inf] + list(cortes) + [np.inf])
     return conteo / len(limpios) if limpios else np.zeros(len(cortes) + 1)
@@ -29,15 +26,12 @@ def proporciones_categoricas(valores, categorias):
     """Proporcion de los valores en cada categoria, en el orden de
     `categorias`. Un valor que no esta en `categorias` no cuenta en ninguna
     casilla, pero si en el total."""
-    # TODO 2: cuenta cuantos valores hay de cada categoria y divide por la
-    # cantidad total de valores.
     return np.array([sum(v == c for v in valores) / len(valores) for c in categorias]) if len(valores) else np.zeros(len(categorias))
 
 
 def psi(referencia, actual):
     """El PSI entre dos listas de proporciones, con MINIMO en las casillas
     vacias, como en el notebook."""
-    # TODO 3: la misma funcion del notebook.
     referencia = np.clip(referencia, MINIMO, None)
     actual = np.clip(actual, MINIMO, None)
     return float(np.sum((actual - referencia) * np.log(actual / referencia)))
