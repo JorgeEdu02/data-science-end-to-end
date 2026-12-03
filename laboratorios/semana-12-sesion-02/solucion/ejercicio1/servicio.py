@@ -33,10 +33,6 @@ app = FastAPI(title="Tarifa estimada de taxis")
 
 class Viaje(BaseModel):
     """Lo que la app sabe de un viaje antes de que empiece."""
-    # TODO 1: declara cada dato que manda la app, con su tipo. La fecha (como
-    # datetime, para que una fecha mal escrita se rechace) y las zonas son
-    # obligatorias; distancia_km, pasajeros y metodo_pago pueden llegar
-    # vacios (la preparacion los imputa), con valor por defecto None.
     fecha_hora_inicio: datetime
     zona_origen: str
     zona_destino: str
@@ -52,9 +48,6 @@ def salud():
 
 @app.post("/predecir")
 def predecir(viaje: Viaje):
-    # TODO 2: convierte el viaje en un DataFrame de una fila
-    # (viaje.model_dump() lo da como diccionario), agrega las features y
-    # estima la tarifa con el modelo.
     if modelo is None:
         raise HTTPException(503, "Modelo no disponible")
     datos = agregar_features(pd.DataFrame([viaje.model_dump()]))

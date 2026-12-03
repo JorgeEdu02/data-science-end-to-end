@@ -27,8 +27,6 @@ app = FastAPI(title="Evaluacion de pagos")
 
 class Pago(BaseModel):
     """Lo que la app sabe de un pago en el momento de cobrarlo."""
-    # TODO 1: declara cada dato del pago con su tipo (la fecha, como
-    # datetime); todos son obligatorios.
     fecha_hora: datetime
     metodo: str
     monto: float
@@ -45,8 +43,6 @@ def salud():
 
 @app.post("/evaluar_pago")
 def evaluar_pago(pago: Pago):
-    # TODO 2: la probabilidad de fraude del pago (la columna de la clase 1),
-    # sobre el pago ya preparado, como numero de Python (float).
     if modelo is None:
         raise HTTPException(503, "Modelo no disponible")
     datos = agregar_features(pd.DataFrame([pago.model_dump()]))
