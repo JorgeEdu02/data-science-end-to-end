@@ -47,10 +47,6 @@ def evaluar(modelo, X_prueba, y_prueba):
 def registrar(modelo, nombre_corrida, metricas):
     """Guarda el modelo y sus metricas en una corrida nueva, lo registra
     como version nueva de NOMBRE, y devuelve el numero de version."""
-    # TODO 1: abre una corrida con run_name=nombre_corrida, guarda las
-    # metricas (mlflow.log_metrics) y el modelo con
-    # mlflow.sklearn.log_model(modelo, "modelo", registered_model_name=NOMBRE).
-    # Devuelve el numero de version, como int.
     with mlflow.start_run(run_name=nombre_corrida):
         mlflow.log_metrics(metricas)
         return int(mlflow.sklearn.log_model(modelo, "modelo", registered_model_name=NOMBRE).registered_model_version)
@@ -58,9 +54,6 @@ def registrar(modelo, nombre_corrida, metricas):
 
 def metrica_de(version, metrica):
     """La metrica guardada en la corrida que produjo esa version."""
-    # TODO 2: la version sabe de que corrida salio
-    # (MlflowClient().get_model_version(NOMBRE, version).run_id), y la
-    # corrida guarda sus metricas (get_run(run_id).data.metrics).
     cliente = MlflowClient()
     run_id = cliente.get_model_version(NOMBRE, str(version)).run_id
     return cliente.get_run(run_id).data.metrics[metrica]
@@ -68,10 +61,10 @@ def metrica_de(version, metrica):
 
 def version_en_produccion():
     """El numero de la version con el alias ALIAS, o None si ninguna lo tiene."""
-    # TODO 3: get_model_version_by_alias lanza MlflowException si el alias
-    # no existe todavia (o si el modelo no existe).
     try:
-        return int(MlflowClient().get_model_version_by_alias(NOMBRE, ALIAS).version)
+        registro = MlflowClient().get_registered_model(NOMBRE)
+        version = registro.aliases.get(ALIAS)
+        return int(version) if version is not None else None
     except MlflowException as exc:
         if exc.error_code == "RESOURCE_DOES_NOT_EXIST":
             return None
