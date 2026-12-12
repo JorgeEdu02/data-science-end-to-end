@@ -52,20 +52,21 @@ docs/decision_modelo.md usando solo datos de MLflow.
 
 ## Modelo final
 
-La prueba integral de GitHub Actions selecciono la version 1 del
-registro tarifa-taxis-proyecto: red de 64 neuronas, MAE 1.169505 USD,
-frente a 1.187713 USD de la version 2 y 12.530824 USD de la
-linea base de mediana.
+La ejecución reproducida en el **Codespace del estudiante** seleccionó
+la versión 1 de tarifa-taxis-proyecto (64 neuronas, MAE 1.169505 USD).
+La alternativa con 8 neuronas obtuvo MAE 1.187713 USD y la línea
+base de mediana tuvo MAE 12.530824 USD.
 
-El run_id REAL de esa ejecucion de CI es
-7563ed015adf4cc7b1ef599b86d99798. La referencia y el enlace
-a la evidencia estan en docs/decision_modelo.md.
+**run_id del Codespace:** cacb54219736490296c60e639c00e21a.
+El archivo [docs/decision_modelo.md](docs/decision_modelo.md) contiene
+la decisión registrada y el archivo
+[servicio/resultado_integracion.json](servicio/resultado_integracion.json)
+contiene la comparación y las versiones verificadas.
 
-**Importante:** el MLflow de un Codespace nuevo es distinto de CI.
-Para desplegar desde tu Codespace registra tus modelos, promueve
-la version elegida y ejecuta python -m servicio.crear_decision
-para documentar el run_id de ESE registro. No atribuyas al
-Codespace una version registrada solo en CI.
+El contenedor Docker y la API devolvieron la versión 1. Los run_id de
+GitHub Actions no son los mismos que los del Codespace: cada entorno
+tiene su propio registro MLflow. Volver a ejecutar el entrenamiento
+puede crear versiones y run_id nuevos.
 
 ## Cómo correr el servicio
 
@@ -107,5 +108,9 @@ Desde la raiz:
 
 GitHub Actions ejecuta las pruebas por push.
 El verificador comprueba presencia, no funcionamiento.
-Es necesario comprobar un Codespace limpio, el run_id
-real, el check verde y el tag pset-04 antes de entregar.
+El Codespace existente ya verifico el run_id real, el modelo servido,
+Docker y los endpoints. GitHub Actions completo las pruebas en un
+runner limpio; el tag pset-04 estaba publicado sobre e8ba072.
+Sigue pendiente la prueba literal con un companero en un Codespace nuevo.
+Si se actualiza la documentacion despues del tag, verificar los
+nuevos checks y volver a etiquetar el commit de entrega.

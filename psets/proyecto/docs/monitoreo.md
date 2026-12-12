@@ -25,19 +25,22 @@ La deriva de datos cambia la distribucion de los viajes; la
 deriva conceptual cambia la relacion viaje-tarifa sin que
 necesariamente cambien las entradas.
 
-La referencia inicial de monitoreo viene de 2975 viajes
-de clase. Sobre 200 ventanas normales simuladas de 300
-viajes, el mayor PSI observado fue 0.176. Se propone 0.22
-para reducir falsos positivos. En un muestreo alternativo,
-multiplicar por 8 el peso de salidas de JFK dio PSI
-0.419 (distancia) y 0.778 (zona). Son ejemplos de
-simulacion, no de produccion.
+La referencia calibrada en el Codespace usa datos del conjunto
+de entrenamiento del laboratorio. Sobre 200 ventanas normales
+simuladas de 300 viajes, el mayor PSI observado fue **0.1007**
+y el p99 fue **0.0894**. Se propone 0.22 como umbral
+conservador para investigar cambios. Multiplicar por 8 el peso
+de salidas del aeropuerto produjo PSI de **0.3639** en distancia
+y **0.6646** en zona. Son simulaciones, no datos de produccion.
 
-| Escenario | PSI distancia | PSI zona | Desempeno |
-|---|---:|---:|---|
-| Normal de ejemplo | 0.018 | 0.012 | Calcular al tener cobros |
-| Salidas aeropuerto x8 | 0.419 | 0.778 | PSI no prueba error |
-| Aumento de tarifa 20%, entradas iguales | Similar al normal | Similar al normal | MAE podria subir |
+| Escenario | PSI distancia | PSI zona | MAE (USD) |
+|---|---:|---:|---:|
+| Normal de ejemplo | 0.0577 | 0.0699 | 1.174 |
+| Salidas del aeropuerto x8 | 0.3639 | 0.6646 | 0.947 |
+| Aumento de tarifa 20%, entradas iguales | 0.0577 | 0.0699 | 4.070 |
+
+Fuente de estos valores: monitoreo/resultado_deriva.json,
+registrado en el Codespace el 12 de diciembre de 2026.
 
 Ejecutar python -m monitoreo.simular_deriva para volver a
 calcular con el split de entrenamiento y obtener el MAE real
