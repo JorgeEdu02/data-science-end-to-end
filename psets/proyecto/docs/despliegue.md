@@ -50,3 +50,35 @@ python -m servicio.exportar_modelo
 ~~~~
 
 Usa la version real que quieras recuperar; vuelve a construir la imagen y desplegarla. El rollback es intencional, se etiqueta como rollback_manual y debe contar con aprobacion humana. En un entorno real tambien se documenta quien autorizo el cambio y la revision desplegada.
+
+
+## Patron y limite temporal
+
+El patron es online: un pasajero necesita una respuesta
+interactiva antes de comenzar su viaje. Requisito propuesto:
+menos de 1 segundo desde que envia la solicitud. No se afirma
+haber medido esa latencia en una maquina limpia.
+Batch se reserva para reportes y monitoreo historico.
+
+El servicio carga el archivo exportado de la version que tenia
+el alias produccion al momento del build. Cambiar el alias no
+cambia el modelo embebido en un contenedor existente:
+se requiere exportar, construir otra imagen y desplegar.
+
+## Auditoria
+
+Tras promover una version, ejecuta:
+
+    python -m servicio.crear_decision
+
+Este comando lee version, run_id y MAE directamente desde
+MLflow y los escribe en docs/decision_modelo.md. Nunca se
+debe colocar un run_id de ejemplo para satisfacer la rubrica.
+
+## Deriva y retirada
+
+Consultar /metricas para latencias y errores HTTP, /deriva
+para PSI y monitoreo/desempeno.py para MAE por semana.
+El PSI alerta desde 0.22 en una ventana de 300 predicciones.
+El criterio de retirada usa MAE >2x la referencia en dos
+semanas maduras seguidas; ver docs/criterio_retirada.md.

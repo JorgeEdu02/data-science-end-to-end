@@ -1,31 +1,101 @@
-# [Nombre de tu proyecto]
+# Estimacion de tarifas: proyecto demostrativo
 
-> Este es el README de tu proyecto: reemplaza cada sección entre corchetes a medida que avanzas. Escríbelo para alguien que clona tu fork sin haber estado en clase y necesita entender qué hace el proyecto y correrlo, no como una nota para ti.
+Esta implementacion estima la tarifa de un taxi antes de salir,
+para ayudar al pasajero a evaluar el costo. Usa CSV de ejemplo
+de clase; NO es un modelo validado ni en produccion. El
+proyecto personal de PSet 1-3 no habia sido completado,
+asi que el ejemplo no sustituye esos entregables.
 
-[Un párrafo: qué problema de negocio resuelve, para quién, y qué predice el modelo. Sale de tu propuesta del PSet 1, que está completa en `docs/`.]
-
-**Métrica de éxito:** [la métrica de negocio y el umbral de decisión del PSet 1]
+**Metrica del modelo:** MAE en USD.
+**Metrica del negocio:** proporcion de viajes cuyo cobro
+supera en mas del 20% la estimacion.
 
 ## Datos
 
-| Fuente | Qué contiene | Cómo se obtiene | Dónde queda |
-|---|---|---|---|
-| [nombre de la fuente] | [qué filas y columnas trae, desde qué fecha] | [la URL, la API o el procedimiento exacto] | `data/raw/[archivo]` |
+| Fuente del repositorio | Contenido |
+|---|---|
+| laboratorios/semana-13-sesion-01/starter/ejercicio1/viajes_features.csv | 2975 viajes para entrenar |
+| laboratorios/semana-13-sesion-02/starter/ejercicio1/viajes_noviembre.csv | 1156 viajes con cobros |
+| laboratorios/semana-14-sesion-02/starter/ejercicio1/tarifas_noviembre.csv | Estimacion y cobro para comunicar |
 
-Los datos no están en el repositorio. Para regenerarlos desde cero: [los comandos, en orden]. Se completa con el PSet 1.
+Los CSV ya vienen en este repositorio. No representan
+viajes reales ni deben interpretarse como datos productivos.
 
-## Cómo correr el pipeline de datos
+## Como correr el pipeline de datos
 
-[Los comandos, en orden y desde qué carpeta, para ir de la fuente al warehouse: levantar la infraestructura, construir la imagen, subir el flow a Kestra, limpiar, cargar y correr dbt. Cada paso dice qué archivo deja y dónde. Se completa con el PSet 2.]
+Para el ejemplo se leen los CSV del laboratorio y se procesan
+en modelado/pipeline_proyecto.py. No hay un pipeline PSet 2
+personal implementado: no se declaran Kestra, Spark ni dbt
+como ejecutados para este caso.
 
-## Cómo entrenar y evaluar el modelo
+## Como entrenar y evaluar el modelo
 
-[Qué notebook corre cada etapa del modelado, en qué orden, y qué necesita levantado (MLflow). Se completa con el PSet 3.]
+Si MLflow no responde, desde la raiz:
+
+    bash .devcontainer/mlflow-server.sh
+
+Luego, desde psets/proyecto/:
+
+    python -m servicio.registrar_modelo 64
+    python -m servicio.registrar_modelo 8
+
+Los comandos muestran un run_id real y una version nueva
+por ejecucion. Compara los MAE en la UI de MLflow (puerto
+5050). Promueve el candidato que de verdad tenga el
+menor MAE:
+
+    python -m servicio.promover VERSION_MENOR_MAE
+    python -m servicio.crear_decision
+
+El segundo comando registra la decision en
+docs/decision_modelo.md usando solo datos de MLflow.
 
 ## Modelo final
 
-[El modelo elegido, su `run_id` en MLflow y la métrica que lo sostiene. El razonamiento completo está en `docs/decision_modelo.md`. Se completa con el PSet 3.]
+Se selecciona la version con el alias produccion del modelo
+tarifa-taxis-proyecto. El run_id, la metrica y el numero
+se documentan en docs/decision_modelo.md tras ejecutar
+el entrenamiento y la promocion.
 
 ## Cómo correr el servicio
 
-[Cómo se construye y se levanta el contenedor de `servicio/`, qué versión del modelo carga desde el registro, y un ejemplo de petición con su respuesta. Se completa con el PSet 4.]
+Primero, desde psets/proyecto/:
+
+    python -m monitoreo.simular_deriva
+    python -m servicio.exportar_modelo
+
+Desde la raiz del repositorio:
+
+    docker build -f psets/proyecto/servicio/Dockerfile -t tarifa-proyecto .
+    docker run --rm -p 8000:8000 -v "$(pwd)/psets/proyecto/monitoreo:/app/monitoreo" tarifa-proyecto
+
+Desde otra terminal:
+
+    curl http://localhost:8000/salud
+    curl http://localhost:8000/metricas
+    curl http://localhost:8000/deriva
+    curl -X POST http://localhost:8000/predecir -H "Content-Type: application/json" -d '{"fecha_hora_inicio":"2026-11-05T08:30:00","zona_origen":"Midtown","zona_destino":"JFK Airport","distancia_km":26.4,"pasajeros":2,"metodo_pago":"tarjeta"}'
+
+/predecir devuelve id_prediccion, tarifa_estimada y
+version_modelo. El valor exacto depende de la version que
+se haya elegido; no se inventa una tarifa en este README.
+/deriva acumula 300 predicciones validas para determinar
+la alerta. El modelo va embebido en Docker: no requiere
+MLflow durante las peticiones.
+
+Para calcular desempeno tras exportar y correr local:
+
+    python -m monitoreo.simular_noviembre
+    python -m monitoreo.desempeno --verdad monitoreo/cobros.csv
+
+## Pruebas y entrega
+
+Desde la raiz:
+
+    pytest psets/proyecto -v
+    python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
+
+GitHub Actions ejecuta las pruebas por push.
+El verificador comprueba presencia, no funcionamiento.
+Es necesario comprobar un Codespace limpio, el run_id
+real, el check verde y el tag pset-04 antes de entregar.

@@ -1,37 +1,36 @@
-# Semana 15, sesion 2
+# Integrador II: cierre
 
-## Revision
+Se agregaron piezas demostrativas a psets/proyecto:
 
-El proyecto sigue siendo una plantilla. Estado segun los archivos, sin ejecutar el verificador:
+- Pipeline de features y pruebas.
+- Modelo registrado por version en MLflow; exportacion aislada.
+- Servicio online, pruebas, metricas y registro por prediccion.
+- MAE con cobros y PSI por distancia y zona.
+- Alerta /deriva y simulacion de deriva conceptual.
+- Documentos de despliegue, monitoreo, retirada y PDF de resultados.
+- README con instrucciones de reproduccion y GitHub Actions.
 
-| Pieza | Estado |
-|---|---|
-| Patron de despliegue | Falta |
-| Pruebas del pipeline | Falta |
-| Servicio de prediccion | Falta |
-| Modelo registrado | Falta |
-| Metricas del servicio | Falta |
-| Simulacion de deriva | Falta |
-| Alerta de deriva | Falta |
-| Informes tecnico y ejecutivo | Falta |
-| Criterio de retirada | Falta |
-| README del servicio | Revisar |
-| run_id | Falta |
-| GitHub Actions | Existe |
+El proyecto original no tenia PSet 3 personal completo.
+docs/decision_modelo.md no contiene run_id hasta que
+se ejecute entrenamiento y se promueva una version real.
+servicio/crear_decision.py toma ese valor de MLflow. No
+debe completarse con un identificador inventado.
 
-## Cierre
+## Verificar
 
-1. Completar los PSet 1 a 3 con los datos reales.
-2. Entrenar y registrar el modelo. Guardar su run_id.
-3. Implementar el servicio, pruebas, monitoreo e informes.
-4. Ejecutar desde la raiz:
+    pytest psets/proyecto -v
+    python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
 
-```bash
-python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
-pytest psets/proyecto -v
-```
+Pendientes de comprobacion externa: modelo en MLflow,
+ejecucion en Codespace limpio, check verde del ultimo
+commit y tag pset-04. El verificador de archivos puede
+mostrar REVISA para run_id mientras no exista corrida.
 
-5. Probar desde un Codespace limpio. Comparar la version con el run_id.
-6. Confirmar GitHub Actions y crear el tag pset-04 cuando este listo.
+## Decisiones
 
-Pendientes: ejecucion real, revision en pareja y decisiones con metricas del proyecto.
+| Decision | Motivo | Documento |
+|---|---|---|
+| Online | Respuesta deseada < 1 s antes del viaje | docs/despliegue.md |
+| Monitoreo | p95, 422, 5xx, MAE semanal | docs/monitoreo.md |
+| PSI | Umbral 0.22 sobre maximo normal observado 0.176 | docs/monitoreo.md |
+| Retirar | MAE >2x referencia por 2 semanas; 4.292 y 4.304 en ejemplo | docs/criterio_retirada.md |
