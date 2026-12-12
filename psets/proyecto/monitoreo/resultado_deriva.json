@@ -1,0 +1,26 @@
+{
+  "fuente": "laboratorios/semana-13-sesion-01/starter/ejercicio1/viajes_features.csv",
+  "tamano_ventana": 300,
+  "ventanas_normales": 200,
+  "psi_normal_maximo": 0.1007,
+  "psi_normal_p99": 0.0894,
+  "umbral": 0.22,
+  "escenarios": {
+    "normal": {
+      "psi_distancia": 0.0577,
+      "psi_zona": 0.0699,
+      "mae_usd": 1.174
+    },
+    "feriado_aeropuerto_x8": {
+      "psi_distancia": 0.3639,
+      "psi_zona": 0.6646,
+      "mae_usd": 0.947
+    },
+    "aumento_tarifa_20pct": {
+      "psi_distancia": 0.0577,
+      "psi_zona": 0.0699,
+      "mae_usd": 4.07
+    }
+  },
+  "nota": "Simulacion de laboratorio, no monitoreo real en produccion."
+}

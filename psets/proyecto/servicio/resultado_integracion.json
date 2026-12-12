@@ -1,0 +1,31 @@
+{
+  "origen": "ensayo reproducible de laboratorio con MLflow",
+  "tracking_uri": "http://127.0.0.1:5050",
+  "modelo": "tarifa-taxis-proyecto",
+  "alias": "produccion",
+  "candidatos": [
+    {
+      "version": "1",
+      "run_id": "cacb54219736490296c60e639c00e21a",
+      "neuronas": 64,
+      "mae": 1.169505
+    },
+    {
+      "version": "2",
+      "run_id": "288aa5a2ae8b481db1dd21cba6acd718",
+      "neuronas": 8,
+      "mae": 1.187713
+    }
+  ],
+  "ganadora": {
+    "version": "1",
+    "run_id": "cacb54219736490296c60e639c00e21a",
+    "neuronas": 64,
+    "mae": 1.169505
+  },
+  "mae_linea_base_mediana": 12.530824,
+  "tarifa_ejemplo": 21.92,
+  "version_api": "1",
+  "version_exportada": "1",
+  "archivo_decision": "/workspaces/data-science-end-to-end/psets/proyecto/docs/decision_modelo.md"
+}
