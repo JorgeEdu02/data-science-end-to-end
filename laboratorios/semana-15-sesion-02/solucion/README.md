@@ -34,3 +34,27 @@ mostrar REVISA para run_id mientras no exista corrida.
 | Monitoreo | p95, 422, 5xx, MAE semanal | docs/monitoreo.md |
 | PSI | Umbral 0.22 sobre maximo normal observado 0.176 | docs/monitoreo.md |
 | Retirar | MAE >2x referencia por 2 semanas; 4.292 y 4.304 en ejemplo | docs/criterio_retirada.md |
+
+
+## Prueba automatizada de integracion
+
+El workflow .github/workflows/integracion.yml levanta MLflow
+en una maquina limpia de GitHub Actions. Registra dos versiones,
+elige la de menor MAE, escribe el run_id real en una copia de
+docs/decision_modelo.md, exporta el modelo y prueba el
+servicio y su imagen Docker. Guarda los archivos y el
+registro de esa ejecucion como artefacto de GitHub Actions.
+
+El run_id de esa ejecucion pertenece al entorno de CI.
+No sustituye el registro del Codespace del estudiante.
+Para repetir la integracion desde la raiz del Codespace:
+
+    bash .devcontainer/mlflow-server.sh
+    cd psets/proyecto
+    python -m monitoreo.simular_deriva
+    python -m servicio.verificar_integracion
+
+La ultima orden deja la decision con su run_id real
+para ese Codespace. Revisa el documento y guardalo con
+Git solo si el servicio y el alias corresponden a esa
+version. No entregues un identificador de otra ejecucion.
