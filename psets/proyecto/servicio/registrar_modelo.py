@@ -25,7 +25,7 @@ def registrar(neuronas):
     modelo = crear_modelo(neuronas)
     modelo.fit(X_train, y_train)
     mae = float(mean_absolute_error(y_test, modelo.predict(X_test)))
-    with mlflow.start_run(run_name=f"red-{neuronas}"):
+    with mlflow.start_run(run_name=f"red-{neuronas}") as corrida:
         mlflow.log_param("neuronas", neuronas)
         mlflow.log_metric("mae", mae)
         info = mlflow.sklearn.log_model(
@@ -34,7 +34,7 @@ def registrar(neuronas):
             registered_model_name=NOMBRE_MODELO,
         )
     version = str(info.registered_model_version)
-    print(f"Registrada version {version}; neuronas={neuronas}; MAE={mae:.4f}")
+    print(f"Registrada version {version}; run_id={corrida.info.run_id}; neuronas={neuronas}; MAE={mae:.4f}")
     return version, mae
 
 

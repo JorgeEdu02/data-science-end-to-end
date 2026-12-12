@@ -3,6 +3,8 @@ WORKDIR /app
 COPY psets/proyecto/servicio/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY psets/proyecto/modelado/pipeline_proyecto.py /app/modelado/pipeline_proyecto.py
+COPY psets/proyecto/monitoreo/deriva.py /app/monitoreo/deriva.py
+COPY psets/proyecto/monitoreo/referencia_deriva.json /app/monitoreo/referencia_deriva.json
 COPY psets/proyecto/servicio/api.py /app/servicio/api.py
 COPY psets/proyecto/servicio/modelo.joblib /app/servicio/modelo.joblib
 COPY psets/proyecto/servicio/modelo_version.txt /app/servicio/modelo_version.txt
