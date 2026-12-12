@@ -1,0 +1,100 @@
+name: integracion
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - integracion-mlflow
+    paths:
+      - ".github/workflows/integracion.yml"
+      - "psets/proyecto/modelado/**"
+      - "psets/proyecto/servicio/**"
+      - "psets/proyecto/monitoreo/**"
+
+jobs:
+  modelo_y_contenedor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Arrancar MLflow
+        run: bash .devcontainer/mlflow-server.sh
+
+      - name: Entrenar y validar
+        working-directory: psets/proyecto
+        run: |
+          python -m monitoreo.simular_deriva
+          python -m servicio.verificar_integracion
+          python -m monitoreo.simular_noviembre
+          python -m monitoreo.desempeno --verdad monitoreo/cobros.csv
+
+      - name: Verificar archivos y pruebas
+        run: |
+          python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
+          pytest psets/proyecto -v
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          texto = Path("psets/proyecto/docs/decision_modelo.md").read_text()
+          assert re.search(r"run_id: [0-9a-f]{32}", texto)
+          version = Path("psets/proyecto/servicio/modelo_version.txt").read_text().strip()
+          assert version.isdecimal()
+          print("Version verificada:", version)
+          PY
+
+      - name: Construir imagen
+        run: docker build -f psets/proyecto/servicio/Dockerfile -t tarifa-proyecto .
+
+      - name: Probar contenedor limpio
+        run: |
+          docker run -d --rm --name tarifa-demo -p 8000:8000 tarifa-proyecto
+          trap 'docker stop tarifa-demo || true' EXIT
+          for intento in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/salud > /tmp/salud.json; then
+              break
+            fi
+            sleep 1
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          salud = json.loads(Path("/tmp/salud.json").read_text())
+          version = Path("psets/proyecto/servicio/modelo_version.txt").read_text().strip()
+          assert salud["modelo_cargado"] is True
+          assert salud["version_modelo"] == version
+          print("Docker version:", version)
+          PY
+          curl -fsS http://127.0.0.1:8000/metricas
+          curl -fsS http://127.0.0.1:8000/deriva
+          curl -fsS -H 'Content-Type: application/json' \
+            -d '{"fecha_hora_inicio":"2026-11-05T08:30:00","zona_origen":"Midtown","zona_destino":"JFK Airport","distancia_km":26.4,"pasajeros":2,"metodo_pago":"tarjeta"}' \
+            http://127.0.0.1:8000/predecir
+
+      - name: Archivar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrador-${{ github.sha }}
+          retention-days: 30
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            .mlflow/
+            psets/proyecto/docs/decision_modelo.md
+            psets/proyecto/servicio/resultado_integracion.json
+            psets/proyecto/servicio/modelo.joblib
+            psets/proyecto/servicio/modelo_version.txt
+            psets/proyecto/monitoreo/referencia_deriva.json
+            psets/proyecto/monitoreo/resultado_deriva.json
