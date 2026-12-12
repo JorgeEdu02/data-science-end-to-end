@@ -52,10 +52,20 @@ docs/decision_modelo.md usando solo datos de MLflow.
 
 ## Modelo final
 
-Se selecciona la version con el alias produccion del modelo
-tarifa-taxis-proyecto. El run_id, la metrica y el numero
-se documentan en docs/decision_modelo.md tras ejecutar
-el entrenamiento y la promocion.
+La prueba integral de GitHub Actions selecciono la version 1 del
+registro tarifa-taxis-proyecto: red de 64 neuronas, MAE 1.169505 USD,
+frente a 1.187713 USD de la version 2 y 12.530824 USD de la
+linea base de mediana.
+
+El run_id REAL de esa ejecucion de CI es
+7563ed015adf4cc7b1ef599b86d99798. La referencia y el enlace
+a la evidencia estan en docs/decision_modelo.md.
+
+**Importante:** el MLflow de un Codespace nuevo es distinto de CI.
+Para desplegar desde tu Codespace registra tus modelos, promueve
+la version elegida y ejecuta python -m servicio.crear_decision
+para documentar el run_id de ESE registro. No atribuyas al
+Codespace una version registrada solo en CI.
 
 ## Cómo correr el servicio
 

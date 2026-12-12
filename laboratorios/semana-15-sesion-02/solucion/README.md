@@ -11,20 +11,21 @@ Se agregaron piezas demostrativas a psets/proyecto:
 - README con instrucciones de reproduccion y GitHub Actions.
 
 El proyecto original no tenia PSet 3 personal completo.
-docs/decision_modelo.md no contiene run_id hasta que
-se ejecute entrenamiento y se promueva una version real.
-servicio/crear_decision.py toma ese valor de MLflow. No
-debe completarse con un identificador inventado.
+Ahora docs/decision_modelo.md contiene un run_id REAL de la
+prueba de GitHub Actions del 12 de diciembre de 2026.
+No se debe confundir este registro temporal de CI con el
+registro propio del Codespace.
 
 ## Verificar
 
     pytest psets/proyecto -v
     python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
 
-Pendientes de comprobacion externa: modelo en MLflow,
-ejecucion en Codespace limpio, check verde del ultimo
-commit y tag pset-04. El verificador de archivos puede
-mostrar REVISA para run_id mientras no exista corrida.
+GitHub Actions completo entrenamiento, registro, seleccion,
+exportacion, 13 pruebas y validacion de Docker en un runner
+limpio. En ese entorno: 12/12 piezas y MAE 1.169505 USD.
+Pendientes: prueba individual en Codespace nuevo y tag pset-04.
+La version de CI no sustituye el MLflow del Codespace.
 
 ## Decisiones
 
