@@ -62,3 +62,30 @@ def test_metricas_validacion_y_servidor(cliente, monkeypatch):
     assert met["errores_servidor"] == 1
     assert met["latencia_p50_ms"] > 0
     assert met["latencia_p95_ms"] >= met["latencia_p50_ms"]
+
+
+def test_deriva_detecta_ventana_alejada(cliente, monkeypatch):
+    import pandas as pd
+    from monitoreo.deriva import MonitorDeDeriva, referencia_desde
+
+    base = pd.DataFrame({
+        "distancia_km": [1, 2, 3, 4] * 5,
+        "zona_origen": ["Midtown", "Queens"] * 10,
+    })
+    monitor = MonitorDeDeriva(referencia_desde(base, ventana=10))
+    monkeypatch.setattr(api, "monitor_deriva", monitor)
+    viaje = dict(VIAJE, zona_origen="Zona Nueva", distancia_km=70.0)
+    for _ in range(10):
+        assert cliente.post("/predecir", json=viaje).status_code == 200
+    respuesta = cliente.get("/deriva")
+    assert respuesta.status_code == 200
+    assert respuesta.json()["estado"] == "alerta"
+    assert respuesta.json()["psi"]["zona_origen"] > respuesta.json()["umbral"]
+
+
+def test_deriva_espera_ventana(cliente, monkeypatch):
+    from monitoreo.deriva import MonitorDeDeriva
+
+    monkeypatch.setattr(api, "monitor_deriva", MonitorDeDeriva())
+    respuesta = cliente.get("/deriva")
+    assert respuesta.json()["estado"] == "sin_referencia"

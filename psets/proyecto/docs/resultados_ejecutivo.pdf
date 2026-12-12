@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1907 >>
+stream
+1 1 1 rg
+0 0 960 540 re f
+0.05 0.14 0.28 rg
+0 485 960 55 re f
+1 1 1 rg
+BT /F2 14 Tf 1 0 0 1 36 507 Tm (RESULTADOS EJECUTIVOS  |  TAXIS) Tj ET
+0.07 0.17 0.32 rg
+BT /F2 23 Tf 1 0 0 1 36 433 Tm (Casi la mitad pago mas de lo previsto) Tj ET
+0.25 0.29 0.34 rg
+BT /F1 13 Tf 1 0 0 1 36 404 Tm (El cobro supero la estimacion en mas de 20% para 47.1% de los viajes.) Tj ET
+0.965 0.976 0.988 rg
+36 116 574 244 re f
+0.1 0.19 0.33 rg
+BT /F2 13 Tf 1 0 0 1 57 337 Tm (PORCENTAJE DE VIAJES AFECTADOS) Tj ET
+0.65 0.7 0.77 rg
+74 159 499 1 re f
+0.27 0.47 0.68 rg
+101 160 66 7.412727272727273 re f
+0.1 0.2 0.35 rg
+BT /F2 12 Tf 1 0 0 1 107 175.41272727272727 Tm (2.7%) Tj ET
+0.2 0.28 0.39 rg
+BT /F1 12 Tf 1 0 0 1 99 139 Tm (02 nov) Tj ET
+0.27 0.47 0.68 rg
+220 160 66 16.472727272727273 re f
+0.1 0.2 0.35 rg
+BT /F2 12 Tf 1 0 0 1 226 184.47272727272727 Tm (6.0%) Tj ET
+0.2 0.28 0.39 rg
+BT /F1 12 Tf 1 0 0 1 218 139 Tm (09 nov) Tj ET
+0.79 0.31 0.22 rg
+339 160 66 129.3109090909091 re f
+0.1 0.2 0.35 rg
+BT /F2 12 Tf 1 0 0 1 345 297.3109090909091 Tm (47.1%) Tj ET
+0.2 0.28 0.39 rg
+BT /F1 12 Tf 1 0 0 1 337 139 Tm (16 nov) Tj ET
+0.79 0.31 0.22 rg
+458 160 66 127.38909090909091 re f
+0.1 0.2 0.35 rg
+BT /F2 12 Tf 1 0 0 1 464 295.3890909090909 Tm (46.4%) Tj ET
+0.2 0.28 0.39 rg
+BT /F1 12 Tf 1 0 0 1 456 139 Tm (23 nov) Tj ET
+0.1 0.19 0.33 rg
+BT /F2 16 Tf 1 0 0 1 638 335 Tm (Accion recomendada) Tj ET
+0.19 0.27 0.37 rg
+BT /F1 12 Tf 1 0 0 1 638 303 Tm (Suspender promesas de tarifa fija.) Tj ET
+0.19 0.27 0.37 rg
+BT /F1 12 Tf 1 0 0 1 638 266 Tm (Investigar viajes y revisar por zona.) Tj ET
+0.19 0.27 0.37 rg
+BT /F1 12 Tf 1 0 0 1 638 229 Tm (Operaciones decide la alternativa.) Tj ET
+0.19 0.27 0.37 rg
+BT /F1 12 Tf 1 0 0 1 638 192 Tm (Limite: ejemplo, no clientes reales.) Tj ET
+0.79 0.82 0.88 rg
+36 55 886 1 re f
+0.4 0.44 0.49 rg
+BT /F1 10 Tf 1 0 0 1 36 31 Tm (Recomendacion ilustrativa. No autoriza un despliegue en produccion.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2354
+%%EOF

@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from modelado.pipeline_proyecto import FEATURES, agregar_features
+from monitoreo.deriva import MonitorDeDeriva
 
 DIRECTORIO = Path(__file__).resolve().parent
 RUTA_MODELO = DIRECTORIO / "modelo.joblib"
@@ -23,6 +24,7 @@ RUTA_REGISTRO = Path(os.getenv("RUTA_REGISTRO", str(DIRECTORIO.parent / "monitor
 modelo = joblib.load(RUTA_MODELO) if RUTA_MODELO.exists() else None
 version_modelo = RUTA_VERSION.read_text(encoding="utf-8").strip() if RUTA_VERSION.exists() else None
 candado_registro = threading.Lock()
+monitor_deriva = MonitorDeDeriva.desde_archivo(DIRECTORIO.parent / "monitoreo/referencia_deriva.json")
 
 
 class Metricas:
@@ -90,6 +92,11 @@ def ver_metricas():
     return metricas.resumen()
 
 
+@app.get("/deriva")
+def ver_deriva():
+    return monitor_deriva.estado()
+
+
 @app.post("/predecir")
 def predecir(viaje: Viaje):
     if modelo is None:
@@ -109,4 +116,5 @@ def predecir(viaje: Viaje):
         ruta.parent.mkdir(parents=True, exist_ok=True)
         with ruta.open("a", encoding="utf-8") as archivo:
             archivo.write(json.dumps(registro) + "\n")
+    monitor_deriva.registrar(viaje.model_dump(mode="json"))
     return {"id_prediccion": identificador, "tarifa_estimada": tarifa, "version_modelo": version_modelo}

@@ -1,0 +1,55 @@
+{
+  "ventana": 300,
+  "umbral": 0.22,
+  "numericas": {
+    "distancia_km": {
+      "bordes": [
+        1.89,
+        3.75,
+        4.73,
+        6.76,
+        8.955,
+        10.515,
+        14.2775
+      ],
+      "proporciones": [
+        0.12571429,
+        0.12504202,
+        0.12571429,
+        0.12369748,
+        0.12470588,
+        0.12504202,
+        0.12504202,
+        0.12504202
+      ]
+    }
+  },
+  "categoricas": {
+    "zona_origen": {
+      "etiquetas": [
+        "Brooklyn",
+        "Harlem",
+        "JFK Airport",
+        "Lower Manhattan",
+        "Midtown",
+        "Queens",
+        "Upper East Side",
+        "Upper West Side",
+        "__OTRAS__"
+      ],
+      "proporciones": [
+        0.10521008,
+        0.06588235,
+        0.07058824,
+        0.14789916,
+        0.30084034,
+        0.06420168,
+        0.12638655,
+        0.1189916,
+        0
+      ]
+    }
+  },
+  "fuente": "laboratorios/semana-13-sesion-01/starter/ejercicio1/viajes_features.csv",
+  "nota": "Referencia inicial historica para demostracion. Regenerar con python -m monitoreo.simular_deriva al entrenar."
+}
