@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +42,8 @@ jobs:
 
       - name: Verificar archivos y pruebas
         run: |
-          python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto
+          python laboratorios/semana-15-sesion-02/revisar_entrega.py psets/proyecto | tee /tmp/entrega.txt
+          grep -q '12 de 12 piezas en su lugar' /tmp/entrega.txt
           pytest psets/proyecto -v
           python - <<'PY'
           from pathlib import Path
@@ -98,3 +99,15 @@ jobs:
             psets/proyecto/servicio/modelo_version.txt
             psets/proyecto/monitoreo/referencia_deriva.json
             psets/proyecto/monitoreo/resultado_deriva.json
+
+      - name: Etiquetar entrega
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          git fetch --tags origin
+          if git show-ref --verify --quiet refs/tags/pset-04; then
+            echo "pset-04 ya existe; no se sobrescribe."
+            exit 0
+          fi
+          git tag pset-04 "$GITHUB_SHA"
+          git push origin refs/tags/pset-04
+          echo "Tag pset-04 creado en $GITHUB_SHA"
